@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#23104a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bonce">
+  <meta name="description" content="Bonce: a free, ad-free forehead guessing game for family and friends.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'">
+  <title>Bonce</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Home -->
+  <section id="home" class="screen active" aria-label="Home">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">?</div>
+      <div>
+        <h1>Bonce</h1>
+        <p class="tagline">Pop it on your bonce. Your crew gives the clues.</p>
+      </div>
+      <button id="btn-help" class="icon-btn" aria-label="How to play">i</button>
+    </header>
+
+    <h2 class="section-title">Pick a theme</h2>
+    <div id="theme-grid" class="theme-grid"></div>
+
+    <details class="panel" id="custom-panel">
+      <summary>Make your own theme</summary>
+      <p class="hint">One word or phrase per line. Saved on this phone only.</p>
+      <textarea id="custom-words" rows="6" placeholder="Grandma's pavlova&#10;The dog&#10;Our holiday at the beach"></textarea>
+      <div class="row">
+        <button id="btn-save-custom" class="btn small">Save my theme</button>
+        <span id="custom-status" class="hint" aria-live="polite"></span>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>Settings</summary>
+      <label class="setting">Round length
+        <select id="set-length">
+          <option value="30">30 seconds</option>
+          <option value="60" selected>60 seconds</option>
+          <option value="90">90 seconds</option>
+          <option value="120">2 minutes</option>
+        </select>
+      </label>
+      <label class="setting"><input type="checkbox" id="set-tilt" checked> Tilt to answer</label>
+      <label class="setting"><input type="checkbox" id="set-sound" checked> Sounds</label>
+      <label class="setting"><input type="checkbox" id="set-buzz" checked> Buzz on answer (Android)</label>
+    </details>
+
+    <details class="panel" id="history-panel">
+      <summary>Recent rounds</summary>
+      <ol id="history-list" class="history"></ol>
+      <button id="btn-clear-history" class="btn small ghost">Clear recent rounds</button>
+    </details>
+
+    <p class="footer">Free. No ads. No accounts. Nothing leaves this phone.</p>
+  </section>
+
+  <!-- How to play -->
+  <section id="help" class="screen" aria-label="How to play">
+    <h2>How to play</h2>
+    <ol class="steps">
+      <li><b>Pick a theme.</b> Turn the phone sideways.</li>
+      <li><b>Hold it to your forehead</b>, screen facing your friends.</li>
+      <li><b>Your friends describe the word</b> without saying it.</li>
+      <li><b>Nod down</b> (screen to the floor) when you get it right.</li>
+      <li><b>Tip your head back</b> (screen to the ceiling) to pass.</li>
+      <li>Bring the phone back upright before the next word.</li>
+      <li>When time runs out you see every word, right or passed, and how long each took.</li>
+    </ol>
+    <p class="hint">No tilt? Use the big <b>Pass</b> and <b>Got it</b> buttons on the game screen. On an iPhone, tap <b>Allow</b> when asked about motion.</p>
+    <button class="btn" data-go="home">Back</button>
+  </section>
+
+  <!-- Get ready -->
+  <section id="ready" class="screen" aria-label="Get ready">
+    <div class="ready-inner">
+      <p id="ready-theme" class="ready-theme"></p>
+      <div class="phone-pic" aria-hidden="true"><span>📱</span></div>
+      <p class="ready-text">Turn the phone sideways and hold it to your forehead, screen facing out.</p>
+      <p id="ready-note" class="hint" aria-live="polite"></p>
+      <button id="btn-go" class="btn big">Start</button>
+      <button class="btn ghost" data-go="home">Back</button>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section id="countdown" class="screen" aria-label="Countdown">
+    <div id="count-num" class="count-num">3</div>
+    <p class="count-text">On your forehead!</p>
+  </section>
+
+  <!-- Play -->
+  <section id="play" class="screen" aria-label="Game">
+    <div class="play-top">
+      <button id="btn-quit" class="quit" aria-label="Stop round">✕</button>
+      <div id="timer" class="timer" aria-live="off">60</div>
+      <div id="live-score" class="live-score">0</div>
+    </div>
+    <div id="word" class="word" aria-live="assertive"></div>
+    <div class="play-buttons">
+      <button id="btn-pass" class="answer pass">Pass</button>
+      <button id="btn-correct" class="answer correct">Got it</button>
+    </div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="rotate-hint" class="rotate-hint">Turn me sideways</div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="screen" aria-label="Results">
+    <div class="results-head">
+      <p id="res-theme" class="res-theme"></p>
+      <div class="res-score"><span id="res-score">0</span><small>correct</small></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="res-passed">0</b><span>passed</span></div>
+      <div class="stat"><b id="res-avg">–</b><span>average per correct</span></div>
+      <div class="stat"><b id="res-fast">–</b><span id="res-fast-word">fastest</span></div>
+    </div>
+    <ol id="res-list" class="res-list"></ol>
+    <div class="row results-buttons">
+      <button id="btn-again" class="btn">Play again</button>
+      <button class="btn ghost" data-go="home">Change theme</button>
+    </div>
+  </section>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
