@@ -84,6 +84,8 @@ button { font: inherit; cursor: pointer; }
 .timer { font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums; background: rgba(0,0,0,.2); padding: 2px 16px; border-radius: 999px; }
 .timer.low { background: #c0392b; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { transform: scale(1.08); } }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.mute { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.2); color: #fff; font-size: 1.2rem; }
 .live-score { min-width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.9); color: var(--ink);
   font-weight: 900; font-size: 1.3rem; display: grid; place-items: center; padding: 0 10px; }
 .word { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4vw;

@@ -10,10 +10,12 @@ A free, ad-free forehead guessing game for family and friends. No ads, no accoun
    Bring the phone back upright between words. The Pass and Got it buttons always work too.
 5. After 60 seconds you get the score, the number passed, the average and fastest time, and every word in order with its result and seconds.
 
+Sounds: a ding for got it, a buzzer for pass and a bell rung three times when time is up. They are made in code (no sound files), so they work offline. Tap the speaker button on the game screen to mute, or use Settings > Test sounds to check the volume. They follow the phone's media volume.
+
 Settings: 30, 60, 90 or 120 second rounds; tilt on/off; sounds on/off; buzz on/off (Android only).
 
 ## Files
-- index.html, style.css, app.js: screens and controls
+- index.html, style.css, app.js: screens, controls and sounds
 - game.js: rounds, timing, results and the tilt detector
 - words.js: the word lists (written for this app)
 - sw.js, manifest.webmanifest, icons/: install to home screen and work offline

@@ -52,7 +52,8 @@
         </select>
       </label>
       <label class="setting"><input type="checkbox" id="set-tilt" checked> Tilt to answer</label>
-      <label class="setting"><input type="checkbox" id="set-sound" checked> Sounds</label>
+      <label class="setting"><input type="checkbox" id="set-sound" checked> Sounds (ding, buzzer, end bell)</label>
+      <div class="row"><button id="btn-test-sound" class="btn small">Test sounds</button><span class="hint">Uses the phone's media volume.</span></div>
       <label class="setting"><input type="checkbox" id="set-buzz" checked> Buzz on answer (Android)</label>
     </details>
 
@@ -104,7 +105,10 @@
     <div class="play-top">
       <button id="btn-quit" class="quit" aria-label="Stop round">✕</button>
       <div id="timer" class="timer" aria-live="off">60</div>
-      <div id="live-score" class="live-score">0</div>
+      <div class="top-right">
+        <button id="btn-mute" class="mute" aria-label="Sound on. Tap to mute">🔊</button>
+        <div id="live-score" class="live-score">0</div>
+      </div>
     </div>
     <div id="word" class="word" aria-live="assertive"></div>
     <div class="play-buttons">

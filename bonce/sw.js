@@ -1,5 +1,5 @@
 /* Bonce offline cache. Only this app's own files; no other network use. */
-var CACHE = 'bonce-v1';
+var CACHE = 'bonce-v2';
 var FILES = ['./', 'index.html', 'style.css', 'words.js', 'game.js', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', function (e) {
